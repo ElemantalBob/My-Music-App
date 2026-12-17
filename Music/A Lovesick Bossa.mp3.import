@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cvh0kmqasr1k6"
+path="res://.godot/imported/A Lovesick Bossa.mp3-ab2889de456263a7a666115778568043.mp3str"
+
+[deps]
+
+source_file="res://Music/A Lovesick Bossa.mp3"
+dest_files=["res://.godot/imported/A Lovesick Bossa.mp3-ab2889de456263a7a666115778568043.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

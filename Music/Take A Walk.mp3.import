@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cjl4qkbxbx8gh"
+path="res://.godot/imported/Take A Walk.mp3-dc7d078c6e221db16e166f64a7377b85.mp3str"
+
+[deps]
+
+source_file="res://Music/Take A Walk.mp3"
+dest_files=["res://.godot/imported/Take A Walk.mp3-dc7d078c6e221db16e166f64a7377b85.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

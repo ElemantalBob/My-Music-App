@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ddso64ubdgq5e"
+path="res://.godot/imported/Mango Soda.mp3-70f0b0fb8979022725388ca98f0045b9.mp3str"
+
+[deps]
+
+source_file="res://Music/Mango Soda.mp3"
+dest_files=["res://.godot/imported/Mango Soda.mp3-70f0b0fb8979022725388ca98f0045b9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

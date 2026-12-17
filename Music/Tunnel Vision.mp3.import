@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b4hnpcqnrk6dy"
+path="res://.godot/imported/Tunnel Vision.mp3-57f08269e9b647bcdfde7ca8b277a10d.mp3str"
+
+[deps]
+
+source_file="res://Music/Tunnel Vision.mp3"
+dest_files=["res://.godot/imported/Tunnel Vision.mp3-57f08269e9b647bcdfde7ca8b277a10d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,239 @@
+[gd_scene format=3 uid="uid://ct6euffj2etyr"]
+
+[ext_resource type="Script" uid="uid://cwslhayf3frl" path="res://Scripts/main.gd" id="1_r150o"]
+[ext_resource type="PackedScene" uid="uid://c08u1pm82pxul" path="res://Scenes/Background.tscn" id="2_pbw6q"]
+[ext_resource type="AudioStream" uid="uid://bvofapnr00yk0" path="res://Music/Bake Shop.mp3" id="3_pbw6q"]
+[ext_resource type="AudioStream" uid="uid://cq840u5endbla" path="res://Music/OceanSide.mp3" id="4_pbw6q"]
+[ext_resource type="AudioStream" uid="uid://bw8c2tbokst57" path="res://Music/Dinner Date.mp3" id="4_v1gob"]
+[ext_resource type="AudioStream" uid="uid://cq4felgue5ola" path="res://Music/Stardust.mp3" id="5_1p5hy"]
+[ext_resource type="AudioStream" uid="uid://cys0swbopdapm" path="res://Music/Speed of Light.mp3" id="6_h1m7h"]
+[ext_resource type="AudioStream" uid="uid://ddso64ubdgq5e" path="res://Music/Mango Soda.mp3" id="6_vy5pj"]
+[ext_resource type="AudioStream" uid="uid://cjl4qkbxbx8gh" path="res://Music/Take A Walk.mp3" id="7_bmxlf"]
+[ext_resource type="AudioStream" uid="uid://b0t7a18pv1wqj" path="res://Music/SchoolCrush.mp3" id="7_erwvk"]
+[ext_resource type="AudioStream" uid="uid://dt4s2lk4dphtv" path="res://Music/Astronaut Song.mp3" id="8_2w5on"]
+[ext_resource type="AudioStream" uid="uid://bno3qa0hhrpf3" path="res://Music/Crave You.mp3" id="8_4kpch"]
+[ext_resource type="AudioStream" uid="uid://cvh0kmqasr1k6" path="res://Music/A Lovesick Bossa.mp3" id="9_346fj"]
+[ext_resource type="AudioStream" uid="uid://b55fbkoqcaeyi" path="res://Music/No Flowers- remix.mp3" id="9_grg3l"]
+[ext_resource type="AudioStream" uid="uid://b4hnpcqnrk6dy" path="res://Music/Tunnel Vision.mp3" id="10_grg3l"]
+[ext_resource type="AudioStream" uid="uid://di0cm0bexw8br" path="res://Music/Things Unsaid.mp3" id="11_frkhe"]
+[ext_resource type="AudioStream" uid="uid://cv4p0yyi04rob" path="res://Music/Wish on You.mp3" id="12_1p5hy"]
+[ext_resource type="PackedScene" uid="uid://2yh15edysvaa" path="res://Scenes/volume_slider.tscn" id="15_h1m7h"]
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_kln2b"]
+stream_count = 15
+stream_0 = ExtResource("3_pbw6q")
+stream_1 = ExtResource("4_v1gob")
+stream_2 = ExtResource("4_pbw6q")
+stream_3 = ExtResource("6_vy5pj")
+stream_4 = ExtResource("7_bmxlf")
+stream_5 = ExtResource("8_4kpch")
+stream_6 = ExtResource("9_grg3l")
+stream_7 = ExtResource("10_grg3l")
+stream_8 = ExtResource("11_frkhe")
+stream_9 = ExtResource("12_1p5hy")
+stream_10 = ExtResource("5_1p5hy")
+stream_11 = ExtResource("6_h1m7h")
+stream_12 = ExtResource("7_erwvk")
+stream_13 = ExtResource("8_2w5on")
+stream_14 = ExtResource("9_346fj")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sksf8"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[node name="Node" type="Node" unique_id=1161487854]
+script = ExtResource("1_r150o")
+
+[node name="ColorRect" parent="." unique_id=979580011 instance=ExtResource("2_pbw6q")]
+offset_left = -7.0
+offset_top = -1.0
+offset_right = 1143.0
+offset_bottom = 1203.0
+
+[node name="Pause" type="Button" parent="." unique_id=1797331175]
+process_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -75.0
+offset_right = 25.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "⏸️"
+
+[node name="Skip" type="Button" parent="." unique_id=915857386]
+process_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -375.0
+offset_top = -75.0
+offset_right = -300.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "⏩"
+
+[node name="MusicPlaylist" type="AudioStreamPlayer" parent="." unique_id=495042365]
+process_mode = 1
+stream = SubResource("AudioStreamPlaylist_kln2b")
+autoplay = true
+bus = &"MusicVolume"
+
+[node name="Rewind" type="Button" parent="." unique_id=635903395]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 275.0
+offset_top = -75.0
+offset_right = 350.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "⏪"
+
+[node name="SongTitle" type="Label" parent="." unique_id=1835786851]
+offset_left = 222.0
+offset_top = 775.0
+offset_right = 498.0
+offset_bottom = 864.0
+theme_override_font_sizes/font_size = 32
+text = "No Song Playing"
+
+[node name="VolumeSlider" parent="." unique_id=1827317969 instance=ExtResource("15_h1m7h")]
+offset_left = 566.0
+offset_top = 704.0
+offset_right = 829.0
+offset_bottom = 794.0
+
+[node name="VolumeLabel" type="Label" parent="." unique_id=479310045]
+offset_left = 493.0
+offset_top = 713.0
+offset_right = 559.0
+offset_bottom = 780.0
+theme_override_font_sizes/font_size = 48
+text = "🔊"
+
+[node name="MusicTimer" type="HSlider" parent="." unique_id=956038294]
+offset_left = 188.0
+offset_top = 739.0
+offset_right = 443.0
+offset_bottom = 768.0
+theme_override_styles/slider = SubResource("StyleBoxFlat_sksf8")
+
+[node name="TimerLabel" type="Label" parent="." unique_id=379491288]
+offset_left = 267.0
+offset_top = 708.0
+offset_right = 361.0
+offset_bottom = 747.0
+text = "00:00/00:00"
+
+[node name="Label" type="Label" parent="." unique_id=1737702652]
+offset_left = -1.0
+offset_top = 807.0
+offset_right = 267.0
+offset_bottom = 909.0
+theme_override_font_sizes/font_size = 8
+text = "THINGS TO ADD
+--make a way to add sound files and put it in the songs accumulated
+-make  a way to add songs to a playlist
+
+"
+
+[node name="MasterListUI" type="ItemList" parent="." unique_id=334176185]
+offset_left = 8.0
+offset_top = 43.0
+offset_right = 369.0
+offset_bottom = 444.0
+
+[node name="PlaylistSelector" type="OptionButton" parent="." unique_id=794602218]
+offset_left = 377.0
+offset_top = 39.0
+offset_right = 812.0
+offset_bottom = 87.0
+
+[node name="CustomListUI" type="ItemList" parent="." unique_id=787187260]
+offset_left = 394.0
+offset_top = 101.0
+offset_right = 790.0
+offset_bottom = 323.0
+
+[node name="PlaylistNameInput" type="LineEdit" parent="." unique_id=1501612246]
+offset_left = 414.0
+offset_top = 410.0
+offset_right = 662.0
+offset_bottom = 452.0
+placeholder_text = "Enter Playlist Name..."
+
+[node name="CreatePlaylistButton" type="Button" parent="." unique_id=1814400944]
+offset_left = 424.0
+offset_top = 382.0
+offset_right = 543.0
+offset_bottom = 413.0
+text = "Create Playlist
+"
+
+[node name="AddToPlaylistButton" type="Button" parent="." unique_id=637672413]
+offset_left = 442.0
+offset_top = 327.0
+offset_right = 563.0
+offset_bottom = 358.0
+text = "Add To Playlist"
+
+[node name="DeletePlaylistButton" type="Button" parent="." unique_id=318445601]
+offset_left = 558.0
+offset_top = 382.0
+offset_right = 676.0
+offset_bottom = 413.0
+text = "Delete Playlist
+"
+
+[node name="Master Playlist" type="Label" parent="." unique_id=22527799]
+offset_left = 113.0
+offset_top = 7.0
+offset_right = 224.0
+offset_bottom = 56.0
+text = "All Songs
+"
+
+[node name="RemoveFromPlaylistButton" type="Button" parent="." unique_id=750175998]
+offset_left = 582.0
+offset_top = 328.0
+offset_right = 757.0
+offset_bottom = 359.0
+text = "Remove From Playlist
+"
+
+[node name="AudioFileDialog" type="FileDialog" parent="." unique_id=852350443]
+title = "Open a File"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.mp3 ; MP3 Audio Files", "*.ogg ; OGG Audio Files")
+
+[node name="ImportSongButton" type="Button" parent="." unique_id=470135841]
+offset_left = 610.0
+offset_top = 819.0
+offset_right = 813.0
+offset_bottom = 885.0
+theme_override_font_sizes/font_size = 20
+text = "Import Song File"
+
+[node name="ShuffleButton" type="Button" parent="." unique_id=2130035802]
+offset_right = 8.0
+offset_bottom = 8.0
+
+[connection signal="pressed" from="Pause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Skip" to="." method="_on_skip_pressed"]
+[connection signal="pressed" from="Rewind" to="." method="_on_rewind_pressed"]
+[connection signal="toggled" from="ShuffleButton" to="." method="_on_shuffle_button_toggled"]

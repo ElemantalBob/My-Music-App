@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bno3qa0hhrpf3"
+path="res://.godot/imported/Crave You.mp3-7f35ee58f737e8d0c1182a0f356680e0.mp3str"
+
+[deps]
+
+source_file="res://Music/Crave You.mp3"
+dest_files=["res://.godot/imported/Crave You.mp3-7f35ee58f737e8d0c1182a0f356680e0.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

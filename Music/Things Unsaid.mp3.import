@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://di0cm0bexw8br"
+path="res://.godot/imported/Things Unsaid.mp3-e73a3c60dc9baf3198185ad74cbdc3d8.mp3str"
+
+[deps]
+
+source_file="res://Music/Things Unsaid.mp3"
+dest_files=["res://.godot/imported/Things Unsaid.mp3-e73a3c60dc9baf3198185ad74cbdc3d8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

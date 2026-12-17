@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c08u1pm82pxul"]
+
+[ext_resource type="Script" uid="uid://8q76cgmwq487" path="res://Scripts/background.gd" id="1_c8m3x"]
+
+[node name="ColorRect" type="ColorRect" unique_id=979580011]
+offset_right = 1150.0
+offset_bottom = 1204.0
+color = Color(0.008399999, 0.06978002, 0.12, 1)
+script = ExtResource("1_c8m3x")

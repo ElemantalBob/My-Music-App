@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bw8c2tbokst57"
+path="res://.godot/imported/Dinner Date.mp3-7425c81192285b870263ea996be46e94.mp3str"
+
+[deps]
+
+source_file="res://Music/Dinner Date.mp3"
+dest_files=["res://.godot/imported/Dinner Date.mp3-7425c81192285b870263ea996be46e94.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
