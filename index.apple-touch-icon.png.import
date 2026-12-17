@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dw8mavfi12cyj"
-path="res://.godot/imported/Music App test.icon.png-4c2a97e5406607edab84d8e90b0f9e4c.ctex"
+uid="uid://dvd5ujg08brhs"
+path="res://.godot/imported/index.apple-touch-icon.png-8085a11cc297d91deb55511843765958.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Music App test.icon.png"
-dest_files=["res://.godot/imported/Music App test.icon.png-4c2a97e5406607edab84d8e90b0f9e4c.ctex"]
+source_file="res://index.apple-touch-icon.png"
+dest_files=["res://.godot/imported/index.apple-touch-icon.png-8085a11cc297d91deb55511843765958.ctex"]
 
 [params]
 

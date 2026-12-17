@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpnmrbubp530i"
-path="res://.godot/imported/Music App test.png-0611d88ff0360c1cef7b6e0919c1c399.ctex"
+uid="uid://dqbs6mq17tja5"
+path="res://.godot/imported/index.icon.png-5665fad188e88d1e882500a4376bfe02.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Music App test.png"
-dest_files=["res://.godot/imported/Music App test.png-0611d88ff0360c1cef7b6e0919c1c399.ctex"]
+source_file="res://index.icon.png"
+dest_files=["res://.godot/imported/index.icon.png-5665fad188e88d1e882500a4376bfe02.ctex"]
 
 [params]
 

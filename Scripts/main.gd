@@ -453,7 +453,7 @@ func _on_audio_file_selected(file_path: String) -> void:
 
 func _on_shuffle_button_toggled(toggled_on: bool) -> void:
 	pass # Replace with function body.
-
+	#can prolly delete
 
 
 func _toggle_play_pause() -> void:
