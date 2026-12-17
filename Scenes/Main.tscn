@@ -233,7 +233,16 @@ text = "Import Song File"
 offset_right = 8.0
 offset_bottom = 8.0
 
+[node name="StartButton" type="Button" parent="." unique_id=1120472586]
+offset_left = 282.0
+offset_top = 490.0
+offset_right = 557.0
+offset_bottom = 581.0
+theme_override_font_sizes/font_size = 32
+text = "Start"
+
 [connection signal="pressed" from="Pause" to="." method="_on_pause_pressed"]
 [connection signal="pressed" from="Skip" to="." method="_on_skip_pressed"]
 [connection signal="pressed" from="Rewind" to="." method="_on_rewind_pressed"]
 [connection signal="toggled" from="ShuffleButton" to="." method="_on_shuffle_button_toggled"]
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]

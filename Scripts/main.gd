@@ -28,119 +28,7 @@ const SAVE_PATH: String = "user://music_playlists.cfg"
 
 
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS
-	clock_timer.process_mode = Node.PROCESS_MODE_ALWAYS
-	clock_timer.wait_time = 1.0
-	clock_timer.autostart = false
-	add_child(clock_timer) # Adds the timer node safely into the scene tree
-	clock_timer.timeout.connect(_on_timer_timeout)
-	# 1. Grab the playlist resource from the node
-	var playlist_resource = audio_player.stream as AudioStreamPlaylist
-	
-	# 2. Extract and back up all the songs into our script's playlist array
-	if playlist_resource != null:
-		for i in range(playlist_resource.stream_count):
-			var song = playlist_resource.get_list_stream(i)
-			playlist.append(song)
-			
-	audio_player.finished.connect(_on_song_finished_naturally)
-	if not playlist.is_empty():
-		audio_player.stream = playlist[0]
-	
-		# 1. Back up the master songs into our clean library collection array
-		# 1. Back up all original tracks into our permanent master library collection
-	for song in playlist:
-		if song != null:
-			master_track_library.append(song)
-
-	# 2. Wire up the double-click actions for BOTH of your text listing panels
-	if master_list_ui != null:
-		master_list_ui.item_activated.connect(_on_master_list_ui_item_activated)
-	if custom_list_ui != null:
-		custom_list_ui.item_activated.connect(_on_custom_list_ui_item_activated)
-
-	# 3. Connect your typing text field layout creation button
-	if has_node("CreatePlaylistButton") and has_node("PlaylistNameInput"):
-		$CreatePlaylistButton.pressed.connect(func():
-			var new_name = $PlaylistNameInput.text.strip_edges()
-			if new_name != "":
-				create_new_playlist(new_name)
-				$PlaylistNameInput.clear()
-		)
-
-	# 4. FIXED: Connect the Add button to grab whatever song you are currently listening to
-	if has_node("AddToPlaylistButton"):
-		$AddToPlaylistButton.pressed.connect(func():
-			if master_list_ui != null and active_playlist_name != "":
-				# Get the index of whichever row you have clicked/selected
-				var selected_indices = master_list_ui.get_selected_items()
-				if not selected_indices.is_empty():
-					var target_index = selected_indices[0]
-					var selected_song = master_track_library[target_index]
-					add_song_to_playlist(active_playlist_name, selected_song)
-		)
-
-	# 5. Connect your deletion utility component button
-	if has_node("DeletePlaylistButton"):
-		$DeletePlaylistButton.pressed.connect(func():
-			if active_playlist_name != "":
-				delete_playlist(active_playlist_name)
-		)
-	
-		# NEW: Connect the Remove from Playlist button handler
-	if has_node("RemoveFromPlaylistButton"):
-		$RemoveFromPlaylistButton.pressed.connect(func():
-			if custom_list_ui != null and active_playlist_name != "":
-				# Get the index of whichever row you selected in your custom list box
-				var selected_indices = custom_list_ui.get_selected_items()
-				if not selected_indices.is_empty():
-					var target_index = selected_indices[0]
-					remove_song_from_playlist(active_playlist_name, target_index)
-		)
-	
-	# 6. Connect the dropdown list selector component
-	if has_node("PlaylistSelector"):
-		$PlaylistSelector.item_selected.connect(_on_playlist_selector_item_selected)
-
-	# 7. Securely recover saved folders and render your screen boxes
-	load_playlists_from_disk()
-	populate_master_ui()
-	
-		# Wire up the manual file browser import utility systems
-	if has_node("ImportSongButton") and has_node("AudioFileDialog"):
-		$ImportSongButton.pressed.connect(func():
-			# --- ADD THIS CRITICAL LINE BELOW ---
-			# Tells Godot to force the file manager out to your real C:/ drive path!
-			$AudioFileDialog.current_dir = "C:/" 
-			
-			$AudioFileDialog.popup_centered(Vector2i(700, 500))
-		)
-		
-	if has_node("AudioFileDialog"):
-		$AudioFileDialog.file_selected.connect(_on_audio_file_selected)
-
-		
-		# Paste this inside your _ready() function with your other connections
-	if has_node("Pause"): 
-		$Pause.pressed.connect(_toggle_play_pause)
-	
-	
-	
-	
-	# 3. Start the first song
-	_reset_and_start_timer()
-	audio_player.play()
-	_update_song_label()
-	
-	
-
-	if has_node("MusicTimer"):
-		$MusicTimer.drag_started.connect(func():
-			is_dragging_slider = true
-		)
-		$MusicTimer.drag_ended.connect(_on_slider_drag_ended)
-
-	
+	pass
 func _process(delta: float) -> void:
 	# Keep the headphone quick-tap shield counting down smoothly
 	if input_cooldown_time > 0.0:
@@ -497,3 +385,119 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		input_cooldown_time = 0.3
 		_toggle_play_pause()
+
+
+func _on_start_button_pressed() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	clock_timer.process_mode = Node.PROCESS_MODE_ALWAYS
+	clock_timer.wait_time = 1.0
+	clock_timer.autostart = false
+	add_child(clock_timer) # Adds the timer node safely into the scene tree
+	clock_timer.timeout.connect(_on_timer_timeout)
+	# 1. Grab the playlist resource from the node
+	var playlist_resource = audio_player.stream as AudioStreamPlaylist
+	
+	# 2. Extract and back up all the songs into our script's playlist array
+	if playlist_resource != null:
+		for i in range(playlist_resource.stream_count):
+			var song = playlist_resource.get_list_stream(i)
+			playlist.append(song)
+			
+	audio_player.finished.connect(_on_song_finished_naturally)
+	if not playlist.is_empty():
+		audio_player.stream = playlist[0]
+	
+		# 1. Back up the master songs into our clean library collection array
+		# 1. Back up all original tracks into our permanent master library collection
+	for song in playlist:
+		if song != null:
+			master_track_library.append(song)
+
+	# 2. Wire up the double-click actions for BOTH of your text listing panels
+	if master_list_ui != null:
+		master_list_ui.item_activated.connect(_on_master_list_ui_item_activated)
+	if custom_list_ui != null:
+		custom_list_ui.item_activated.connect(_on_custom_list_ui_item_activated)
+
+	# 3. Connect your typing text field layout creation button
+	if has_node("CreatePlaylistButton") and has_node("PlaylistNameInput"):
+		$CreatePlaylistButton.pressed.connect(func():
+			var new_name = $PlaylistNameInput.text.strip_edges()
+			if new_name != "":
+				create_new_playlist(new_name)
+				$PlaylistNameInput.clear()
+		)
+
+	# 4. FIXED: Connect the Add button to grab whatever song you are currently listening to
+	if has_node("AddToPlaylistButton"):
+		$AddToPlaylistButton.pressed.connect(func():
+			if master_list_ui != null and active_playlist_name != "":
+				# Get the index of whichever row you have clicked/selected
+				var selected_indices = master_list_ui.get_selected_items()
+				if not selected_indices.is_empty():
+					var target_index = selected_indices[0]
+					var selected_song = master_track_library[target_index]
+					add_song_to_playlist(active_playlist_name, selected_song)
+		)
+
+	# 5. Connect your deletion utility component button
+	if has_node("DeletePlaylistButton"):
+		$DeletePlaylistButton.pressed.connect(func():
+			if active_playlist_name != "":
+				delete_playlist(active_playlist_name)
+		)
+	
+		# NEW: Connect the Remove from Playlist button handler
+	if has_node("RemoveFromPlaylistButton"):
+		$RemoveFromPlaylistButton.pressed.connect(func():
+			if custom_list_ui != null and active_playlist_name != "":
+				# Get the index of whichever row you selected in your custom list box
+				var selected_indices = custom_list_ui.get_selected_items()
+				if not selected_indices.is_empty():
+					var target_index = selected_indices[0]
+					remove_song_from_playlist(active_playlist_name, target_index)
+		)
+	
+	# 6. Connect the dropdown list selector component
+	if has_node("PlaylistSelector"):
+		$PlaylistSelector.item_selected.connect(_on_playlist_selector_item_selected)
+
+	# 7. Securely recover saved folders and render your screen boxes
+	load_playlists_from_disk()
+	populate_master_ui()
+	
+		# Wire up the manual file browser import utility systems
+	if has_node("ImportSongButton") and has_node("AudioFileDialog"):
+		$ImportSongButton.pressed.connect(func():
+			# --- ADD THIS CRITICAL LINE BELOW ---
+			# Tells Godot to force the file manager out to your real C:/ drive path!
+			$AudioFileDialog.current_dir = "C:/" 
+			
+			$AudioFileDialog.popup_centered(Vector2i(700, 500))
+		)
+		
+	if has_node("AudioFileDialog"):
+		$AudioFileDialog.file_selected.connect(_on_audio_file_selected)
+
+		
+		# Paste this inside your _ready() function with your other connections
+	if has_node("Pause"): 
+		$Pause.pressed.connect(_toggle_play_pause)
+	
+	
+	
+	
+	# 3. Start the first song
+	_reset_and_start_timer()
+	audio_player.play()
+	_update_song_label()
+	
+	
+
+	if has_node("MusicTimer"):
+		$MusicTimer.drag_started.connect(func():
+			is_dragging_slider = true
+		)
+		$MusicTimer.drag_ended.connect(_on_slider_drag_ended)
+
+	$StartButton.queue_free()
